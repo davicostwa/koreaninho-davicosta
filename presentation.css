@@ -191,6 +191,25 @@ nav .action { min-height: 44px; padding: 8px 15px; white-space: nowrap; }
 .grid img { border-radius: 12px; }
 .invitation .contact { margin-top: 28px; }
 
+.has-section-ornaments { position: relative; isolation: isolate; }
+.section-ornaments {
+  position: absolute;
+  z-index: 0;
+  inset: 0;
+  overflow: hidden;
+  pointer-events: none;
+  opacity: .24;
+}
+.motivation .section-ornaments, .concept .section-ornaments { opacity: .14; }
+.section-ornaments svg {
+  --ornament-width: var(--ornament-size);
+  position: absolute;
+  width: var(--ornament-width);
+  height: auto;
+  margin: calc(var(--ornament-width) / -2);
+  transform: rotate(var(--ornament-angle));
+}
+
 @media (prefers-reduced-motion: no-preference) {
   .scroll-enter {
     animation: scroll-entrance 380ms var(--ease-out);
@@ -210,6 +229,8 @@ nav .action { min-height: 44px; padding: 8px 15px; white-space: nowrap; }
   .action { padding-inline: 16px; }
   .marquee-list { padding-block: 16px; }
   .scroll-enter { --entrance-distance: 7px; }
+  .section-ornaments svg { --ornament-width: min(var(--ornament-size), 34px); }
+  .section-ornaments svg:nth-child(n+4) { display: none; }
 }
 
 @media (prefers-reduced-motion: reduce) {
@@ -220,4 +241,5 @@ nav .action { min-height: 44px; padding: 8px 15px; white-space: nowrap; }
   .marquee-track { width: 100%; }
   .marquee-list { min-width: 0; width: 100%; flex-wrap: wrap; gap: 10px 22px; }
   .marquee-list[aria-hidden], .marquee-toggle { display: none; }
+  .section-ornaments svg { transform: rotate(var(--ornament-angle)) !important; }
 }
