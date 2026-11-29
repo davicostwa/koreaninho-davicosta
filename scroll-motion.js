@@ -67,7 +67,13 @@
   function updateScrollMode() {
     const shouldSmooth = mouse.matches && !reduce.matches && typeof window.Lenis === 'function';
     if (shouldSmooth && !smoothScroll) {
-      smoothScroll = new window.Lenis({ autoRaf: true, lerp: 0.15, syncTouch: false, stopInertiaOnNavigate: true });
+      smoothScroll = new window.Lenis({
+        autoRaf: true,
+        lerp: 0.15,
+        syncTouch: false,
+        stopInertiaOnNavigate: true,
+        virtualScroll: () => !reduce.matches,
+      });
     } else if (!shouldSmooth && smoothScroll) {
       smoothScroll.destroy();
       smoothScroll = undefined;
