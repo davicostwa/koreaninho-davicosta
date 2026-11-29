@@ -191,6 +191,17 @@ nav .action { min-height: 44px; padding: 8px 15px; white-space: nowrap; }
 .grid img { border-radius: 12px; }
 .invitation .contact { margin-top: 28px; }
 
+@media (prefers-reduced-motion: no-preference) {
+  .scroll-enter {
+    animation: scroll-entrance 380ms var(--ease-out);
+  }
+}
+
+@keyframes scroll-entrance {
+  from { opacity: .35; transform: translateY(var(--entrance-distance, 12px)); }
+  to { opacity: 1; transform: translateY(0); }
+}
+
 @media (max-width: 760px) {
   .hero .layout { grid-template-columns: minmax(0, 1fr); }
   .hero h1 { font-size: clamp(42px, 11vw, 76px); }
@@ -198,6 +209,7 @@ nav .action { min-height: 44px; padding: 8px 15px; white-space: nowrap; }
   .hero p { margin-block: 20px 24px; }
   .action { padding-inline: 16px; }
   .marquee-list { padding-block: 16px; }
+  .scroll-enter { --entrance-distance: 7px; }
 }
 
 @media (prefers-reduced-motion: reduce) {

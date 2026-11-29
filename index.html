@@ -110,6 +110,30 @@ addEventListener('pageshow', queue);
 reduce.addEventListener?.('change', queue);
 queue();
 
+if ('IntersectionObserver' in window) {
+  const belowViewport = new WeakSet();
+  const reveal = new IntersectionObserver((entries, observer) => {
+    for (const { target, isIntersecting, boundingClientRect, rootBounds } of entries) {
+      if (!isIntersecting) {
+        if (rootBounds && boundingClientRect.top >= rootBounds.bottom) belowViewport.add(target);
+        continue;
+      }
+
+      observer.unobserve(target);
+      if (!reduce.matches && belowViewport.has(target)) target.classList.add('scroll-enter');
+    }
+  }, { rootMargin: '0px 0px -20px' });
+
+  const main = document.querySelector('main');
+  for (const target of main.querySelectorAll('h1, h2, h3, img')) reveal.observe(target);
+
+  function clearEntrance({ target, animationName }) {
+    if (animationName === 'scroll-entrance') target.classList.remove('scroll-enter');
+  }
+  main.addEventListener('animationend', clearEntrance);
+  main.addEventListener('animationcancel', clearEntrance);
+}
+
 const marquee = document.querySelector('.process-marquee');
 const marqueeToggle = marquee.querySelector('.marquee-toggle');
 const marqueeIcon = marqueeToggle.querySelector('span');
